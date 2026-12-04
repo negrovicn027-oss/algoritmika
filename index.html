@@ -1545,7 +1545,9 @@
 
   // Запоминаем выделение до того, как кнопка палитры заберёт фокус.
   document.addEventListener('pointerdown', (event) => {
-    if (event.target.closest('#colorPanel')) {
+    // Сохраняем выделение и при нажатии на кнопку открытия палитры,
+    // и при выборе оттенка/собственного цвета внутри неё.
+    if (event.target.closest('.color-picker')) {
       const selection = window.getSelection();
       if (selection && selection.rangeCount && !selection.isCollapsed) {
         savedTextRange = selection.getRangeAt(0).cloneRange();
@@ -1601,6 +1603,8 @@
   /* ===== КАСТОМНЫЕ ЦВЕТА ===== */
   function setAccent(accent) {
     const presetColor = PALETTE.find(p => p.id === accent);
+    // Если текст выделен, окрашиваем только его; остальная тема тоже переключается.
+    if (presetColor) applySelectedTextColor(`hsl(${presetColor.h}, ${presetColor.s}%, ${presetColor.l}%)`);
     document.documentElement.setAttribute('data-accent', accent);
     document.documentElement.style.removeProperty('--accent-h');
     document.documentElement.style.removeProperty('--accent-s');
@@ -1638,6 +1642,8 @@
   }
   function setCustomAccent(hex) {
     if (!/^#[0-9a-f]{6}$/i.test(hex)) return;
+    // Собственный цвет применяется к выделенному тексту до обновления палитры.
+    applySelectedTextColor(hex);
     const hsl = hexToHsl(hex);
     document.documentElement.setAttribute('data-accent', 'custom');
     document.documentElement.style.setProperty('--accent-h', hsl.h);
