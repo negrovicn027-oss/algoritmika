@@ -7,7 +7,6 @@
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  /* ===== ЦВЕТОВЫЕ СХЕМЫ ===== */
   :root, [data-accent="purple"] { --accent-h: 261; --accent-s: 58%; }
   [data-accent="blue"]   { --accent-h: 221; --accent-s: 68%; }
   [data-accent="green"]  { --accent-h: 160; --accent-s: 58%; }
@@ -15,7 +14,6 @@
   [data-accent="orange"] { --accent-h: 25;  --accent-s: 82%; }
   [data-accent="teal"]   { --accent-h: 175; --accent-s: 62%; }
 
-  /* ===== СВЕТЛАЯ ТЕМА ===== */
   :root {
     --purple-900: hsl(var(--accent-h), calc(var(--accent-s) + 2%), 26%);
     --purple-800: hsl(var(--accent-h), calc(var(--accent-s) + 1%), 32%);
@@ -42,8 +40,9 @@
     --bg-header: rgba(255, 255, 255, 0.96);
     --bg-card: #ffffff;
     --bg-card-alt: #FAFAFE;
-    --bg-hero-from: var(--purple-50);
-    --bg-hero-to: #ffffff;
+    /* ВЕРХ — СВЕТЛО-ФИОЛЕТОВЫЙ */
+    --bg-hero-from: var(--purple-100);
+    --bg-hero-to: var(--purple-50);
     --bg-input: #FAFAFE;
     --bg-code: var(--purple-900);
 
@@ -60,13 +59,11 @@
     --shadow-header: 0 2px 20px hsla(var(--accent-h), var(--accent-s), 42%, 0.08);
     --tag-bg: hsla(var(--accent-h), var(--accent-s), 42%, 0.1);
 
-    /* Цвета паттернов на фоне секций */
     --pattern-dot: hsla(var(--accent-h), var(--accent-s), 42%, 0.13);
     --pattern-line: hsla(var(--accent-h), var(--accent-s), 42%, 0.09);
     --pattern-accent: hsla(var(--accent-h), var(--accent-s), 50%, 0.10);
   }
 
-  /* ===== ТЁМНАЯ ТЕМА ===== */
   [data-theme="dark"] {
     --primary: var(--violet-accent);
     --primary-hover: var(--lavender);
@@ -114,10 +111,8 @@
     transition: background-color 0.4s ease, color 0.4s ease;
   }
 
-  /* ===== HEADER ===== */
   header {
-    position: fixed;
-    top: 0; left: 0; right: 0;
+    position: fixed; top: 0; left: 0; right: 0;
     background: var(--bg-header);
     backdrop-filter: blur(12px);
     z-index: 1000;
@@ -133,7 +128,6 @@
     color: var(--primary);
     display: flex; align-items: center; gap: 10px;
     cursor: pointer;
-    transition: color 0.4s ease;
   }
   .logo-icon {
     width: 42px; height: 42px;
@@ -143,7 +137,6 @@
     color: white; font-size: 22px; font-weight: 900;
     box-shadow: 0 6px 16px hsla(var(--accent-h), var(--accent-s), 42%, 0.35);
     flex-shrink: 0;
-    transition: background 0.4s ease;
   }
 
   .nav-links { display: flex; gap: 34px; list-style: none; }
@@ -195,7 +188,6 @@
 
   .burger { display: none; cursor: pointer; font-size: 26px; color: var(--primary); }
 
-  /* ===== КНОПКИ ТЕМЫ И ЦВЕТА ===== */
   .theme-toggle, .color-toggle {
     width: 46px; height: 46px;
     border-radius: 50%;
@@ -215,7 +207,6 @@
   }
   .theme-toggle:hover { transform: rotate(15deg) scale(1.05); }
   .color-toggle:hover { transform: scale(1.08); }
-
   .theme-toggle .icon { position: absolute; transition: all 0.4s ease; }
   .theme-toggle .icon-sun { opacity: 0; transform: translateY(30px) rotate(-90deg); }
   .theme-toggle .icon-moon { opacity: 1; transform: translateY(0) rotate(0); }
@@ -251,7 +242,7 @@
     transform: scale(1.1);
   }
 
-  /* ===== HERO ===== */
+  /* HERO — СВЕТЛО-ФИОЛЕТОВЫЙ ФОН */
   .hero {
     padding: 160px 0 100px;
     position: relative;
@@ -259,7 +250,6 @@
     overflow: hidden;
     transition: background 0.4s ease;
   }
-  /* Дополнительный паттерн в hero */
   .hero::before, .hero::after {
     content: ''; position: absolute;
     border-radius: 50%;
@@ -268,7 +258,7 @@
   }
   .hero::before {
     width: 400px; height: 400px;
-    background: var(--purple-500);
+    background: var(--purple-400);
     top: -100px; right: -100px;
     animation: float 8s ease-in-out infinite;
   }
@@ -280,24 +270,16 @@
   }
   [data-theme="dark"] .hero::before { opacity: 0.2; }
   [data-theme="dark"] .hero::after { opacity: 0.15; }
-
   @keyframes float {
     0%, 100% { transform: translate(0, 0); }
     50% { transform: translate(30px, -30px); }
   }
-
   .hero .container { position: relative; z-index: 2; }
-
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: 60px; align-items: center;
-  }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 60px; align-items: center; }
   .hero h1 {
     font-size: 56px; line-height: 1.15;
     font-weight: 800; margin-bottom: 24px;
     color: var(--text-heading);
-    transition: color 0.4s ease;
   }
   .hero h1 span {
     background: linear-gradient(135deg, var(--purple-700), var(--violet-accent));
@@ -306,7 +288,6 @@
     background-clip: text;
   }
   .hero p { font-size: 19px; color: var(--text-muted); margin-bottom: 36px; max-width: 520px; }
-
   .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
   .hero-stats { display: flex; gap: 40px; margin-top: 50px; flex-wrap: wrap; }
   .stat h3 { font-size: 34px; color: var(--primary); font-weight: 800; }
@@ -322,7 +303,6 @@
     transform: rotate(-2deg);
     animation: cardFloat 6s ease-in-out infinite;
     position: relative;
-    transition: background 0.4s ease;
   }
   [data-theme="dark"] .code-card {
     box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
@@ -358,7 +338,6 @@
     font-weight: 600; font-size: 14px;
     display: flex; align-items: center; gap: 10px;
     z-index: 2;
-    transition: background 0.4s ease, color 0.4s ease;
   }
   .floating-badge.b1 { top: 20px; left: -30px; animation: badgeFloat 5s ease-in-out infinite; }
   .floating-badge.b2 { bottom: 40px; right: -20px; animation: badgeFloat 6s ease-in-out infinite 1s; }
@@ -368,15 +347,8 @@
   }
   .floating-badge .emoji { font-size: 22px; }
 
-  /* ===== SECTIONS ===== */
   section { padding: 100px 0; position: relative; overflow: hidden; }
-
-  .section-title {
-    text-align: center;
-    margin-bottom: 60px;
-    position: relative;
-    z-index: 2;
-  }
+  .section-title { text-align: center; margin-bottom: 60px; position: relative; z-index: 2; }
   .section-title .tag {
     display: inline-block;
     background: var(--tag-bg);
@@ -391,143 +363,85 @@
     font-size: 42px; font-weight: 800;
     margin-bottom: 16px;
     color: var(--text-heading);
-    transition: color 0.4s ease;
   }
   .section-title p { color: var(--text-muted); font-size: 18px; max-width: 640px; margin: 0 auto; }
 
-  /* ============================================================
-     ФОНЫ СЕКЦИЙ — неоднотонные, с разными паттернами
-     ============================================================ */
-
-  /* --- ABOUT: точечный паттерн + радиальное свечение --- */
   #about { background: var(--bg-body); }
   #about::before {
-    content: '';
-    position: absolute; inset: 0;
+    content: ''; position: absolute; inset: 0;
     background-image: radial-gradient(circle, var(--pattern-dot) 1.5px, transparent 1.5px);
     background-size: 30px 30px;
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.9;
+    pointer-events: none; z-index: 0;
   }
   #about::after {
-    content: '';
-    position: absolute;
+    content: ''; position: absolute;
     width: 700px; height: 700px;
     border-radius: 50%;
     background: radial-gradient(circle, hsla(var(--accent-h), var(--accent-s), 50%, 0.09) 0%, transparent 65%);
     top: -200px; left: -200px;
-    pointer-events: none;
-    z-index: 0;
+    pointer-events: none; z-index: 0;
   }
 
-  /* --- COURSES: сетка + диагональные блики --- */
-  #courses {
-    background: var(--bg-section);
-    transition: background 0.4s ease;
-  }
+  #courses { background: var(--bg-section); }
   #courses::before {
-    content: '';
-    position: absolute; inset: 0;
+    content: ''; position: absolute; inset: 0;
     background-image:
       linear-gradient(var(--pattern-line) 1px, transparent 1px),
       linear-gradient(90deg, var(--pattern-line) 1px, transparent 1px);
     background-size: 50px 50px;
-    pointer-events: none;
-    z-index: 0;
+    pointer-events: none; z-index: 0;
     mask-image: radial-gradient(ellipse at center, black 30%, transparent 85%);
     -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 85%);
   }
   #courses::after {
-    content: '';
-    position: absolute;
+    content: ''; position: absolute;
     width: 600px; height: 600px;
     border-radius: 50%;
     background: radial-gradient(circle, hsla(var(--accent-h), var(--accent-s), 50%, 0.1) 0%, transparent 65%);
     bottom: -150px; right: -150px;
-    pointer-events: none;
-    z-index: 0;
+    pointer-events: none; z-index: 0;
   }
 
-  /* --- TEACHERS: диагональные линии --- */
   #teachers { background: var(--bg-body); }
   #teachers::before {
-    content: '';
-    position: absolute; inset: 0;
+    content: ''; position: absolute; inset: 0;
     background-image: repeating-linear-gradient(
       45deg,
-      transparent 0,
-      transparent 24px,
-      var(--pattern-line) 24px,
-      var(--pattern-line) 25px
+      transparent 0, transparent 24px,
+      var(--pattern-line) 24px, var(--pattern-line) 25px
     );
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.8;
+    pointer-events: none; z-index: 0;
     mask-image: radial-gradient(ellipse at center, black 20%, transparent 80%);
     -webkit-mask-image: radial-gradient(ellipse at center, black 20%, transparent 80%);
   }
-  #teachers::after {
-    content: '';
-    position: absolute;
-    width: 500px; height: 500px;
-    border-radius: 50%;
-    background: radial-gradient(circle, hsla(var(--accent-h), var(--accent-s), 55%, 0.08) 0%, transparent 65%);
-    top: 20%; left: -100px;
-    pointer-events: none;
-    z-index: 0;
-  }
 
-  /* --- REVIEWS: ромбовидный (диагональный) точечный паттерн --- */
-  #reviews {
-    background: var(--bg-section);
-    transition: background 0.4s ease;
-  }
+  #reviews { background: var(--bg-section); }
   #reviews::before {
-    content: '';
-    position: absolute; inset: 0;
+    content: ''; position: absolute; inset: 0;
     background-image:
       radial-gradient(circle, var(--pattern-dot) 1px, transparent 1.5px),
       radial-gradient(circle, var(--pattern-accent) 1px, transparent 1.5px);
     background-size: 24px 24px, 48px 48px;
     background-position: 0 0, 12px 12px;
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.85;
+    pointer-events: none; z-index: 0;
   }
 
-  /* --- CONTACT: mesh-градиент + точки --- */
   #contact { background: var(--bg-body); }
   #contact::before {
-    content: '';
-    position: absolute; inset: 0;
+    content: ''; position: absolute; inset: 0;
     background-image: radial-gradient(circle, var(--pattern-dot) 1.2px, transparent 1.2px);
     background-size: 36px 36px;
-    pointer-events: none;
-    z-index: 0;
+    pointer-events: none; z-index: 0;
     mask-image: radial-gradient(ellipse at center, black 15%, transparent 75%);
     -webkit-mask-image: radial-gradient(ellipse at center, black 15%, transparent 75%);
   }
-  #contact::after {
-    content: '';
-    position: absolute;
-    width: 800px; height: 800px;
-    border-radius: 50%;
-    background: radial-gradient(circle, hsla(var(--accent-h), var(--accent-s), 50%, 0.07) 0%, transparent 60%);
-    top: 30%; right: -300px;
-    pointer-events: none;
-    z-index: 0;
-  }
 
-  /* ===== FEATURES (карточки преимуществ с фото) ===== */
   .features {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
     gap: 28px;
-    position: relative;
-    z-index: 2;
+    position: relative; z-index: 2;
   }
-
   .feature-card {
     background: var(--bg-card);
     border-radius: 20px;
@@ -536,32 +450,27 @@
     border: 1px solid var(--border-color);
     transition: all 0.4s;
     position: relative;
-    display: flex;
-    flex-direction: column;
+    display: flex; flex-direction: column;
   }
   .feature-card:hover {
     transform: translateY(-8px);
     box-shadow: var(--shadow-lg);
     border-color: var(--primary);
   }
-  /* Декоративные свечения на теле карточки */
   .feature-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
+    content: ''; position: absolute; inset: 0;
     background-image:
       radial-gradient(circle at 100% 100%, hsla(var(--accent-h), var(--accent-s), 50%, 0.1) 0%, transparent 45%),
       radial-gradient(circle at 0% 50%, hsla(var(--accent-h), var(--accent-s), 50%, 0.06) 0%, transparent 45%);
-    pointer-events: none;
-    z-index: 0;
+    pointer-events: none; z-index: 0;
   }
 
-  /* Верхняя часть с фото */
   .feature-media {
     position: relative;
     height: 160px;
     overflow: hidden;
     z-index: 1;
+    background: linear-gradient(135deg, var(--purple-600), var(--purple-900));
   }
   .feature-media img {
     width: 100%; height: 100%;
@@ -569,26 +478,21 @@
     display: block;
     transition: transform 0.6s ease;
   }
-  .feature-card:hover .feature-media img {
-    transform: scale(1.1);
-  }
-  /* Оверлей на фото — градиент к цвету карточки */
+  .feature-card:hover .feature-media img { transform: scale(1.1); }
   .feature-media::after {
-    content: '';
-    position: absolute; inset: 0;
+    content: ''; position: absolute; inset: 0;
     background: linear-gradient(
       to top,
       var(--bg-card) 0%,
       hsla(var(--accent-h), var(--accent-s), 26%, 0.35) 55%,
       hsla(var(--accent-h), var(--accent-s), 26%, 0.15) 100%
     );
+    pointer-events: none;
   }
 
-  /* Иконка "выступает" на границе фото и тела */
   .feature-icon {
     position: absolute;
-    bottom: -28px;
-    left: 24px;
+    bottom: -28px; left: 24px;
     width: 58px; height: 58px;
     border-radius: 16px;
     display: flex; align-items: center; justify-content: center;
@@ -597,36 +501,26 @@
     box-shadow: 0 8px 20px hsla(var(--accent-h), var(--accent-s), 42%, 0.28);
     z-index: 2;
     border: 3px solid var(--bg-card);
-    transition: background 0.4s ease;
   }
   [data-theme="dark"] .feature-icon {
     background: linear-gradient(135deg, hsla(var(--accent-h), 90%, 76%, 0.2), hsla(var(--accent-h), 90%, 76%, 0.3));
   }
-
   .feature-body {
     padding: 42px 26px 30px;
-    position: relative;
-    z-index: 1;
-    flex: 1;
+    position: relative; z-index: 1; flex: 1;
   }
   .feature-body h3 {
-    font-size: 20px;
-    margin-bottom: 12px;
-    font-weight: 700;
-    color: var(--text-heading);
-    transition: color 0.4s ease;
+    font-size: 20px; margin-bottom: 12px;
+    font-weight: 700; color: var(--text-heading);
   }
   .feature-body p { color: var(--text-muted); font-size: 15px; }
 
-  /* ===== COURSES ===== */
   .courses-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 28px;
-    position: relative;
-    z-index: 2;
+    position: relative; z-index: 2;
   }
-
   .course-card {
     border-radius: 22px;
     overflow: hidden;
@@ -680,6 +574,7 @@
     min-height: 220px;
     display: flex; flex-direction: column; justify-content: flex-end;
     z-index: 1;
+    background: linear-gradient(135deg, var(--purple-600), var(--purple-900));
   }
   .course-img {
     position: absolute; inset: 0;
@@ -689,12 +584,7 @@
     transition: transform 0.6s ease;
   }
   .course-card:hover .course-img { transform: scale(1.1); }
-
-  .course-overlay {
-    position: absolute; inset: 0;
-    z-index: 1;
-    transition: background 0.4s ease;
-  }
+  .course-overlay { position: absolute; inset: 0; z-index: 1; }
   .course-1 .course-overlay { background: linear-gradient(135deg, hsla(var(--accent-h), calc(var(--accent-s) - 15%), 55%, 0.85), hsla(var(--accent-h), var(--accent-s), 42%, 0.93)); }
   .course-2 .course-overlay { background: linear-gradient(135deg, hsla(var(--accent-h), var(--accent-s), 42%, 0.85), hsla(var(--accent-h), calc(var(--accent-s) + 2%), 26%, 0.94)); }
   .course-3 .course-overlay { background: linear-gradient(135deg, hsla(var(--accent-h), calc(var(--accent-s) - 8%), 48%, 0.85), hsla(var(--accent-h), calc(var(--accent-s) - 6%), 34%, 0.93)); }
@@ -723,13 +613,11 @@
   .course-meta span { font-size: 14px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
   .course-body .btn { margin-top: auto; width: 100%; text-align: center; }
 
-  /* ===== TEACHERS ===== */
   .teachers-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 28px;
-    position: relative;
-    z-index: 2;
+    position: relative; z-index: 2;
   }
   .teacher-card {
     background: var(--bg-card);
@@ -743,8 +631,7 @@
     overflow: hidden;
   }
   .teacher-card::before {
-    content: '';
-    position: absolute;
+    content: ''; position: absolute;
     width: 200px; height: 200px;
     border-radius: 50%;
     background: radial-gradient(circle, hsla(var(--accent-h), var(--accent-s), 50%, 0.08) 0%, transparent 60%);
@@ -752,7 +639,6 @@
     pointer-events: none;
   }
   .teacher-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
-
   .teacher-avatar {
     width: 120px; height: 120px;
     border-radius: 50%;
@@ -763,22 +649,23 @@
     border: 4px solid var(--bg-card);
     outline: 3px solid var(--purple-200);
     transition: outline-color 0.4s ease, transform 0.4s ease;
+    background: linear-gradient(135deg, var(--purple-600), var(--purple-900));
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px; font-weight: 700;
   }
   [data-theme="dark"] .teacher-avatar { outline-color: hsla(var(--accent-h), 90%, 76%, 0.4); }
   .teacher-card:hover .teacher-avatar { transform: scale(1.05); outline-color: var(--primary); }
   .teacher-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-  .teacher-card h3 { font-size: 19px; margin-bottom: 6px; color: var(--text-heading); transition: color 0.4s ease; }
+  .teacher-card h3 { font-size: 19px; margin-bottom: 6px; color: var(--text-heading); }
   .teacher-card .role { color: var(--primary); font-size: 14px; font-weight: 600; margin-bottom: 12px; }
   .teacher-card p { color: var(--text-muted); font-size: 14px; position: relative; }
 
-  /* ===== REVIEWS ===== */
   .reviews-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
     gap: 28px;
-    position: relative;
-    z-index: 2;
+    position: relative; z-index: 2;
   }
   .review-card {
     background: var(--bg-card);
@@ -799,8 +686,7 @@
     z-index: 0;
   }
   .review-card::after {
-    content: '';
-    position: absolute;
+    content: ''; position: absolute;
     width: 180px; height: 180px;
     border-radius: 50%;
     background: radial-gradient(circle, hsla(var(--accent-h), var(--accent-s), 50%, 0.07) 0%, transparent 60%);
@@ -818,14 +704,16 @@
     flex-shrink: 0;
     border: 2px solid var(--purple-200);
     box-shadow: 0 4px 12px hsla(var(--accent-h), var(--accent-s), 42%, 0.2);
-    transition: border-color 0.4s ease;
+    background: linear-gradient(135deg, var(--purple-600), var(--purple-900));
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 700;
   }
   [data-theme="dark"] .review-avatar { border-color: hsla(var(--accent-h), 90%, 76%, 0.4); }
   .review-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .review-author h4 { font-size: 16px; color: var(--text-heading); transition: color 0.4s ease; }
+  .review-author h4 { font-size: 16px; color: var(--text-heading); }
   .review-author span { font-size: 13px; color: var(--text-muted); }
 
-  /* ===== CTA ===== */
   .cta {
     background: linear-gradient(135deg, var(--purple-700), var(--purple-500));
     border-radius: 30px;
@@ -835,7 +723,6 @@
     position: relative;
     overflow: hidden;
     margin: 0 24px;
-    transition: background 0.4s ease;
   }
   .cta::before, .cta::after {
     content: ''; position: absolute;
@@ -853,20 +740,8 @@
   }
   .cta .btn:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(0,0,0,0.2); }
 
-  /* ===== CONTACT ===== */
-  .contact-wrap {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 50px;
-    align-items: start;
-    position: relative;
-    z-index: 2;
-  }
-  .contact-info h2 {
-    font-size: 38px; margin-bottom: 20px; font-weight: 800;
-    color: var(--text-heading);
-    transition: color 0.4s ease;
-  }
+  .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; position: relative; z-index: 2; }
+  .contact-info h2 { font-size: 38px; margin-bottom: 20px; font-weight: 800; color: var(--text-heading); }
   .contact-info > p { color: var(--text-muted); font-size: 17px; margin-bottom: 34px; }
   .contact-item { display: flex; gap: 16px; margin-bottom: 24px; align-items: flex-start; }
   .contact-item .ic {
@@ -876,7 +751,7 @@
     display: flex; align-items: center; justify-content: center;
     font-size: 22px; flex-shrink: 0;
   }
-  .contact-item h4 { font-size: 16px; margin-bottom: 4px; color: var(--text-heading); transition: color 0.4s ease; }
+  .contact-item h4 { font-size: 16px; margin-bottom: 4px; color: var(--text-heading); }
   .contact-item p { color: var(--text-muted); font-size: 15px; }
 
   .contact-form {
@@ -885,13 +760,11 @@
     border-radius: 24px;
     box-shadow: var(--shadow-md);
     border: 1px solid var(--border-color);
-    transition: background 0.4s ease, border-color 0.4s ease;
     position: relative;
     overflow: hidden;
   }
   .contact-form::before {
-    content: '';
-    position: absolute;
+    content: ''; position: absolute;
     width: 220px; height: 220px;
     border-radius: 50%;
     background: radial-gradient(circle, hsla(var(--accent-h), var(--accent-s), 50%, 0.08) 0%, transparent 60%);
@@ -899,14 +772,8 @@
     pointer-events: none;
   }
   .contact-form > * { position: relative; z-index: 1; }
-
   .form-group { margin-bottom: 20px; }
-  .form-group label {
-    display: block;
-    font-size: 14px; font-weight: 600;
-    margin-bottom: 8px;
-    color: var(--text-heading);
-  }
+  .form-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--text-heading); }
   .form-group input,
   .form-group select,
   .form-group textarea {
@@ -934,7 +801,6 @@
   .form-group textarea { resize: vertical; min-height: 90px; }
   .contact-form .btn { width: 100%; padding: 16px; font-size: 16px; }
 
-  /* ===== FOOTER ===== */
   footer {
     background: var(--purple-900);
     color: hsl(var(--accent-h), 40%, 82%);
@@ -942,11 +808,9 @@
     margin-top: 60px;
     position: relative;
     overflow: hidden;
-    transition: background 0.4s ease;
   }
   footer::before {
-    content: '';
-    position: absolute; inset: 0;
+    content: ''; position: absolute; inset: 0;
     background-image: radial-gradient(circle, hsla(var(--accent-h), 90%, 76%, 0.07) 1.2px, transparent 1.2px);
     background-size: 32px 32px;
     pointer-events: none;
@@ -961,26 +825,14 @@
   .footer-col h4 { color: white; font-size: 16px; margin-bottom: 18px; }
   .footer-col ul { list-style: none; }
   .footer-col ul li { margin-bottom: 10px; }
-  .footer-col a {
-    color: hsl(var(--accent-h), 40%, 82%);
-    text-decoration: none;
-    font-size: 14px;
-    transition: color 0.2s;
-  }
+  .footer-col a { color: hsl(var(--accent-h), 40%, 82%); text-decoration: none; font-size: 14px; transition: color 0.2s; }
   .footer-col a:hover { color: var(--lavender); }
   .footer-desc { margin-top: 16px; font-size: 14px; line-height: 1.7; }
-  .footer-bottom {
-    border-top: 1px solid rgba(255,255,255,0.1);
-    padding-top: 24px;
-    text-align: center;
-    font-size: 14px;
-  }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; text-align: center; font-size: 14px; }
 
-  /* ===== REVEAL ===== */
   .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s, transform 0.7s; }
   .reveal.visible { opacity: 1; transform: translateY(0); }
 
-  /* ===== RESPONSIVE ===== */
   @media (max-width: 900px) {
     .hero-grid, .contact-wrap { grid-template-columns: 1fr; gap: 40px; }
     .hero h1 { font-size: 42px; }
@@ -1115,7 +967,7 @@
   </div>
 </section>
 
-<!-- ABOUT с карточками-фичами и картинками -->
+<!-- ABOUT -->
 <section id="about">
   <div class="container">
     <div class="section-title reveal">
@@ -1126,7 +978,7 @@
     <div class="features">
       <div class="feature-card reveal">
         <div class="feature-media">
-          <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600&q=80&auto=format&fit=crop" alt="Практический подход" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&q=80&auto=format&fit=crop" alt="Практический подход" loading="lazy" onerror="imgFallback(this)">
           <div class="feature-icon">🎯</div>
         </div>
         <div class="feature-body">
@@ -1137,7 +989,7 @@
 
       <div class="feature-card reveal">
         <div class="feature-media">
-          <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600&q=80&auto=format&fit=crop" alt="Опытные наставники" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600&q=80&auto=format&fit=crop" alt="Опытные наставники" loading="lazy" onerror="imgFallback(this)">
           <div class="feature-icon">👩‍🏫</div>
         </div>
         <div class="feature-body">
@@ -1148,7 +1000,7 @@
 
       <div class="feature-card reveal">
         <div class="feature-media">
-          <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=600&q=80&auto=format&fit=crop" alt="Современные программы" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&q=80&auto=format&fit=crop" alt="Современные программы" loading="lazy" onerror="imgFallback(this)">
           <div class="feature-icon">📚</div>
         </div>
         <div class="feature-body">
@@ -1159,7 +1011,7 @@
 
       <div class="feature-card reveal">
         <div class="feature-media">
-          <img src="https://images.unsplash.com/photo-1523289333742-be1143f6b766?w=600&q=80&auto=format&fit=crop" alt="Портфолио и сертификат" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&q=80&auto=format&fit=crop" alt="Портфолио и сертификат" loading="lazy" onerror="imgFallback(this)">
           <div class="feature-icon">🏅</div>
         </div>
         <div class="feature-body">
@@ -1170,7 +1022,7 @@
 
       <div class="feature-card reveal">
         <div class="feature-media">
-          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=80&auto=format&fit=crop" alt="Малые группы" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=80&auto=format&fit=crop" alt="Малые группы" loading="lazy" onerror="imgFallback(this)">
           <div class="feature-icon">👥</div>
         </div>
         <div class="feature-body">
@@ -1181,7 +1033,7 @@
 
       <div class="feature-card reveal">
         <div class="feature-media">
-          <img src="https://images.unsplash.com/photo-1587440871875-191322ee64b0?w=600&q=80&auto=format&fit=crop" alt="Онлайн и офлайн" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&q=80&auto=format&fit=crop" alt="Онлайн и офлайн" loading="lazy" onerror="imgFallback(this)">
           <div class="feature-icon">💻</div>
         </div>
         <div class="feature-body">
@@ -1204,7 +1056,7 @@
     <div class="courses-grid">
       <div class="course-card course-1 reveal">
         <div class="course-header">
-          <img class="course-img" src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=600&q=80&auto=format&fit=crop" alt="Визуальное программирование" loading="lazy">
+          <img class="course-img" src="https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=600&q=80&auto=format&fit=crop" alt="Визуальное программирование" loading="lazy" onerror="imgFallback(this)">
           <div class="course-overlay"></div>
           <div class="course-header-content">
             <div class="course-icon">🧩</div>
@@ -1221,7 +1073,7 @@
 
       <div class="course-card course-2 reveal">
         <div class="course-header">
-          <img class="course-img" src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&q=80&auto=format&fit=crop" alt="Геймдизайн" loading="lazy">
+          <img class="course-img" src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&q=80&auto=format&fit=crop" alt="Геймдизайн" loading="lazy" onerror="imgFallback(this)">
           <div class="course-overlay"></div>
           <div class="course-header-content">
             <div class="course-icon">🎮</div>
@@ -1238,7 +1090,7 @@
 
       <div class="course-card course-3 reveal">
         <div class="course-header">
-          <img class="course-img" src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=600&q=80&auto=format&fit=crop" alt="Создание веб-сайтов" loading="lazy">
+          <img class="course-img" src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&q=80&auto=format&fit=crop" alt="Создание веб-сайтов" loading="lazy" onerror="imgFallback(this)">
           <div class="course-overlay"></div>
           <div class="course-header-content">
             <div class="course-icon">🌐</div>
@@ -1255,7 +1107,7 @@
 
       <div class="course-card course-4 reveal">
         <div class="course-header">
-          <img class="course-img" src="https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=600&q=80&auto=format&fit=crop" alt="Python Start" loading="lazy">
+          <img class="course-img" src="https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=600&q=80&auto=format&fit=crop" alt="Python Start" loading="lazy" onerror="imgFallback(this)">
           <div class="course-overlay"></div>
           <div class="course-header-content">
             <div class="course-icon">🐍</div>
@@ -1272,7 +1124,7 @@
 
       <div class="course-card course-5 reveal">
         <div class="course-header">
-          <img class="course-img" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&q=80&auto=format&fit=crop" alt="Python Pro" loading="lazy">
+          <img class="course-img" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&q=80&auto=format&fit=crop" alt="Python Pro" loading="lazy" onerror="imgFallback(this)">
           <div class="course-overlay"></div>
           <div class="course-header-content">
             <div class="course-icon">🚀</div>
@@ -1301,7 +1153,7 @@
     <div class="teachers-grid">
       <div class="teacher-card reveal">
         <div class="teacher-avatar">
-          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80&auto=format&fit=crop" alt="Алексей Кузнецов" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80&auto=format&fit=crop" alt="Алексей Кузнецов" loading="lazy" onerror="avatarFallback(this, 'АК')">
         </div>
         <h3>Алексей Кузнецов</h3>
         <div class="role">Python Pro</div>
@@ -1309,7 +1161,7 @@
       </div>
       <div class="teacher-card reveal">
         <div class="teacher-avatar">
-          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&q=80&auto=format&fit=crop" alt="Мария Соколова" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&q=80&auto=format&fit=crop" alt="Мария Соколова" loading="lazy" onerror="avatarFallback(this, 'МС')">
         </div>
         <h3>Мария Соколова</h3>
         <div class="role">Веб-разработка</div>
@@ -1317,7 +1169,7 @@
       </div>
       <div class="teacher-card reveal">
         <div class="teacher-avatar">
-          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&q=80&auto=format&fit=crop" alt="Дмитрий Волков" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&q=80&auto=format&fit=crop" alt="Дмитрий Волков" loading="lazy" onerror="avatarFallback(this, 'ДВ')">
         </div>
         <h3>Дмитрий Волков</h3>
         <div class="role">Геймдизайн</div>
@@ -1325,7 +1177,7 @@
       </div>
       <div class="teacher-card reveal">
         <div class="teacher-avatar">
-          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&q=80&auto=format&fit=crop" alt="Екатерина Лебедева" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&q=80&auto=format&fit=crop" alt="Екатерина Лебедева" loading="lazy" onerror="avatarFallback(this, 'ЕЛ')">
         </div>
         <h3>Екатерина Лебедева</h3>
         <div class="role">Визуальное программирование</div>
@@ -1348,7 +1200,7 @@
         <div class="stars">★★★★★</div>
         <p>Сын с первого занятия влюбился в программирование. Начал с визуального программирования, сейчас уже делает игры на Unity. Спасибо Алгоритмике!</p>
         <div class="review-author">
-          <div class="review-avatar"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&q=80&auto=format&fit=crop" alt="Наталья Петрова" loading="lazy"></div>
+          <div class="review-avatar"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&q=80&auto=format&fit=crop" alt="Наталья Петрова" loading="lazy" onerror="avatarFallback(this, 'НП')"></div>
           <div><h4>Наталья Петрова</h4><span>Мама ученика</span></div>
         </div>
       </div>
@@ -1356,7 +1208,7 @@
         <div class="stars">★★★★★</div>
         <p>Прошёл курс Python Pro, и через месяц нашёл работу junior-разработчиком. Программа реально даёт нужные навыки и сильное портфолио.</p>
         <div class="review-author">
-          <div class="review-avatar"><img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=200&q=80&auto=format&fit=crop" alt="Иван Сергеев" loading="lazy"></div>
+          <div class="review-avatar"><img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=200&q=80&auto=format&fit=crop" alt="Иван Сергеев" loading="lazy" onerror="avatarFallback(this, 'ИС')"></div>
           <div><h4>Иван Сергеев</h4><span>Выпускник курса</span></div>
         </div>
       </div>
@@ -1364,7 +1216,7 @@
         <div class="stars">★★★★★</div>
         <p>Дочка обожает занятия! Начала с визуального программирования, теперь сама делает сайты. Преподаватели очень внимательные и всегда на связи.</p>
         <div class="review-author">
-          <div class="review-avatar"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200&q=80&auto=format&fit=crop" alt="Ольга Морозова" loading="lazy"></div>
+          <div class="review-avatar"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200&q=80&auto=format&fit=crop" alt="Ольга Морозова" loading="lazy" onerror="avatarFallback(this, 'ОМ')"></div>
           <div><h4>Ольга Морозова</h4><span>Мама ученицы</span></div>
         </div>
       </div>
@@ -1479,6 +1331,7 @@
 </footer>
 
 <script>
+  /* ===== ПЕРЕКЛЮЧЕНИЕ ТЕМЫ ===== */
   function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('algoritmika-theme', theme);
@@ -1493,6 +1346,7 @@
     else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) applyTheme('dark');
   })();
 
+  /* ===== КАСТОМНЫЕ ЦВЕТА ===== */
   function setAccent(accent) {
     document.documentElement.setAttribute('data-accent', accent);
     localStorage.setItem('algoritmika-accent', accent);
@@ -1509,7 +1363,6 @@
     if (e) e.stopPropagation();
     document.getElementById('colorPanel').classList.toggle('active');
   }
-
   document.querySelectorAll('.color-dot').forEach(dot => {
     dot.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -1524,15 +1377,28 @@
     }
   });
 
+  /* ===== FALLBACK ДЛЯ КАРТИНОК (если 404 — показываем градиент) ===== */
+  function imgFallback(img) {
+    img.style.display = 'none';
+  }
+  function avatarFallback(img, initials) {
+    const parent = img.parentElement;
+    img.remove();
+    parent.textContent = initials;
+  }
+
+  /* ===== МОБИЛЬНОЕ МЕНЮ ===== */
   function toggleMenu() {
     document.getElementById('mobileMenu').classList.toggle('active');
   }
 
+  /* ===== ХЕДЕР ПРИ СКРОЛЛЕ ===== */
   window.addEventListener('scroll', () => {
     const header = document.getElementById('header');
     header.style.padding = window.scrollY > 20 ? '12px 0' : '18px 0';
   });
 
+  /* ===== АНИМАЦИЯ ПОЯВЛЕНИЯ ===== */
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) entry.target.classList.add('visible');
@@ -1540,6 +1406,7 @@
   }, { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
+  /* ===== ОТПРАВКА ФОРМЫ ===== */
   function submitForm(e) {
     e.preventDefault();
     const btn = e.target.querySelector('button');
