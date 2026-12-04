@@ -246,14 +246,15 @@
     position: absolute;
     top: 58px; right: 0;
     background: var(--bg-card);
-    padding: 14px;
-    border-radius: 16px;
+    padding: 18px;
+    border-radius: 18px;
     box-shadow: var(--shadow-lg);
     border: 1px solid var(--border-color);
     display: none;
     z-index: 1100;
-    width: max-content;
-    max-width: calc(100vw - 32px);
+    width:  min(360px, calc(100vw - 28px));
+    max-height: min(72vh, 560px);
+    overflow-y: auto;
   }
   .color-panel.active { display: block; }
   .color-panel-title {
@@ -269,11 +270,13 @@
   }
   .color-grid {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 8px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+    padding: 5px 3px 8px;
   }
   .color-dot {
-    width: 30px; height: 30px;
+    width: 100%; height: auto;
+    aspect-ratio: 1;
     border-radius: 50%;
     border: 2px solid transparent;
     cursor: pointer;
@@ -287,9 +290,21 @@
     z-index: 2;
   }
   .color-dot.active {
-    box-shadow: 0 0 0 2px var(--bg-card), 0 0 0 4px currentColor;
-    transform: scale(1.1);
+    box-shadow: 0 0 0 3px var(--bg-card), 0 0 0 5px currentColor;
+    transform: scale(1.08);
   }
+  .custom-color-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; margin-top: 14px; padding: 12px;
+    border: 1px solid var(--border-color); border-radius: 12px;
+    color: var(--text-primary); font-size: 13px; font-weight: 600;
+  }
+  .custom-color-row input[type="color"] {
+    width: 46px; height: 38px; padding: 3px;
+    border: 1px solid var(--border-input); border-radius: 9px;
+    background: var(--bg-card); cursor: pointer;
+  }
+  .palette-hint { color: var(--text-muted); font-size: 12px; margin: 0 0 10px; }
   .random-btn {
     margin-top: 12px;
     width: 100%;
@@ -974,7 +989,12 @@
               <span>Палитра</span>
               <span id="colorName">Королевский</span>
             </div>
+            <p class="palette-hint">Выбери оттенок — оформление всего сайта изменится сразу.</p>
             <div class="color-grid" id="colorGrid"></div>
+            <label class="custom-color-row" for="customColor">
+              <span>Свой цвет</span>
+              <input type="color" id="customColor" value="#6936a8" aria-label="Выбрать собственный цвет" oninput="setCustomAccent(this.value)">
+            </label>
             <button class="random-btn" onclick="randomAccent(event)">🎲 Случайный оттенок</button>
           </div>
         </div>
@@ -1381,6 +1401,8 @@
       btn.dataset.accent = p.id;
       btn.dataset.name = p.name;
       btn.title = p.name;
+      btn.setAttribute('aria-label', 'Цвет: ' + p.name);
+      btn.setAttribute('aria-pressed', 'false');
       btn.style.background = `hsl(${p.h}, ${p.s}%, ${p.l}%)`;
       btn.style.color = `hsl(${p.h}, ${p.s}%, ${p.l}%)`;
       btn.addEventListener('click', (e) => {
@@ -1410,18 +1432,61 @@
   /* ===== КАСТОМНЫЕ ЦВЕТА ===== */
   function setAccent(accent) {
     document.documentElement.setAttribute('data-accent', accent);
+    document.documentElement.style.removeProperty('--accent-h');
+    document.documentElement.style.removeProperty('--accent-s');
+    document.documentElement.style.removeProperty('--accent-l');
     localStorage.setItem('algoritmika-accent', accent);
+    localStorage.removeItem('algoritmika-custom-color');
     document.querySelectorAll('.color-dot').forEach(d => {
-      d.classList.toggle('active', d.dataset.accent === accent);
+      const active = d.dataset.accent === accent;
+      d.classList.toggle('active', active);
+      d.setAttribute('aria-pressed', String(active));
     });
     const preset = PALETTE.find(p => p.id === accent);
-    if (preset) {
-      document.getElementById('colorName').textContent = preset.name;
+    if (preset) document.getElementById('colorName').textContent = preset.name;
+  }
+
+  function hexToHsl(hex) {
+    const raw = hex.replace('#', '');
+    const r = parseInt(raw.slice(0, 2), 16) / 255;
+    const g = parseInt(raw.slice(2, 4), 16) / 255;
+    const b = parseInt(raw.slice(4, 6), 16) / 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    let h = 0, sat = 0;
+    const l = (max + min) / 2;
+    if (max !== min) {
+      const d = max - min;
+      sat = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      switch (max) {
+        case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+        case g: h = (b - r) / d + 2; break;
+        default: h = (r - g) / d + 4;
+      }
+      h *= 60;
     }
+    return { h: Math.round(h), s: Math.round(sat * 100), l: Math.round(l * 100) };
+  }
+  function setCustomAccent(hex) {
+    if (!/^#[0-9a-f]{6}$/i.test(hex)) return;
+    const hsl = hexToHsl(hex);
+    document.documentElement.setAttribute('data-accent', 'custom');
+    document.documentElement.style.setProperty('--accent-h', hsl.h);
+    document.documentElement.style.setProperty('--accent-s', hsl.s + '%');
+    document.documentElement.style.setProperty('--accent-l', hsl.l + '%');
+    localStorage.setItem('algoritmika-custom-color', hex);
+    localStorage.removeItem('algoritmika-accent');
+    document.querySelectorAll('.color-dot').forEach(d => {
+      d.classList.remove('active'); d.setAttribute('aria-pressed', 'false');
+    });
+    document.getElementById('colorName').textContent = 'Свой цвет';
   }
   (function initAccent() {
+    const custom = localStorage.getItem('algoritmika-custom-color');
     const saved = localStorage.getItem('algoritmika-accent');
-    setAccent(saved || 'p1');
+    if (custom) {
+      document.getElementById('customColor').value = custom;
+      setCustomAccent(custom);
+    } else setAccent(saved || 'p1');
   })();
 
   function toggleColorPicker(e) {
