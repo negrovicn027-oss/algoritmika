@@ -551,7 +551,7 @@
     gap: 28px;
   }
 
-  /* ===== КАРТОЧКИ КУРСОВ С ФОНОМ ===== */
+  /* ===== КАРТОЧКИ КУРСОВ ===== */
   .course-card {
     border-radius: 22px;
     overflow: hidden;
@@ -570,25 +570,20 @@
     border-color: var(--primary);
   }
 
-  /* Декоративный узор на карточке */
+  /* Декоративные узоры фона тела карточки */
   .course-card::before {
     content: '';
     position: absolute;
     inset: 0;
     background-image: 
-      radial-gradient(circle at 20% 20%, var(--c-accent, rgba(126, 87, 194, 0.12)) 0%, transparent 45%),
-      radial-gradient(circle at 90% 80%, var(--c-accent, rgba(126, 87, 194, 0.12)) 0%, transparent 40%);
+      radial-gradient(circle at 20% 90%, var(--c-accent, rgba(126, 87, 194, 0.12)) 0%, transparent 45%),
+      radial-gradient(circle at 90% 95%, var(--c-accent, rgba(126, 87, 194, 0.12)) 0%, transparent 40%);
     opacity: 1;
     pointer-events: none;
     z-index: 0;
     transition: opacity 0.4s;
   }
 
-  .course-card:hover::before {
-    opacity: 1.4;
-  }
-
-  /* Сетка-паттерн внутри карточки */
   .course-card::after {
     content: '';
     position: absolute;
@@ -597,13 +592,12 @@
       linear-gradient(var(--c-line, rgba(126, 87, 194, 0.05)) 1px, transparent 1px),
       linear-gradient(90deg, var(--c-line, rgba(126, 87, 194, 0.05)) 1px, transparent 1px);
     background-size: 24px 24px;
-    mask-image: radial-gradient(circle at 70% 30%, black 10%, transparent 75%);
-    -webkit-mask-image: radial-gradient(circle at 70% 30%, black 10%, transparent 75%);
+    mask-image: radial-gradient(circle at 70% 90%, black 10%, transparent 75%);
+    -webkit-mask-image: radial-gradient(circle at 70% 90%, black 10%, transparent 75%);
     pointer-events: none;
     z-index: 0;
   }
 
-  /* Индивидуальные фоны курсов */
   .course-1 {
     --c-accent: rgba(126, 87, 194, 0.18);
     --c-line: rgba(126, 87, 194, 0.07);
@@ -630,7 +624,6 @@
     background: linear-gradient(160deg, #E8DFF9 0%, #DCCBF0 100%);
   }
 
-  /* Тёмная тема — фоны карточек */
   [data-theme="dark"] .course-1 {
     --c-accent: rgba(126, 87, 194, 0.22);
     --c-line: rgba(167, 139, 250, 0.06);
@@ -657,40 +650,69 @@
     background: linear-gradient(160deg, #1F163C 0%, #271B46 100%);
   }
 
+  /* ===== ШАПКА КАРТОЧКИ С ФОТО ===== */
   .course-header {
     padding: 30px;
     color: white;
     position: relative;
     overflow: hidden;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
     z-index: 1;
   }
 
-  .course-header::after {
-    content: '';
+  .course-img {
     position: absolute;
-    width: 150px; height: 150px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.12);
-    top: -60px; right: -40px;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    transition: transform 0.6s ease;
   }
 
-  .course-1 .course-header { background: linear-gradient(135deg, #7E57C2, #B39DDB); }
-  .course-2 .course-header { background: linear-gradient(135deg, #512DA8, #7E57C2); }
-  .course-3 .course-header { background: linear-gradient(135deg, #673AB7, #9575CD); }
-  .course-4 .course-header { background: linear-gradient(135deg, #4527A0, #673AB7); }
-  .course-5 .course-header { background: linear-gradient(135deg, #311B92, #512DA8); }
+  .course-card:hover .course-img {
+    transform: scale(1.1);
+  }
 
-  .course-icon { font-size: 38px; margin-bottom: 14px; }
+  .course-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    transition: opacity 0.4s;
+  }
+
+  .course-1 .course-overlay { background: linear-gradient(135deg, rgba(126, 87, 194, 0.85), rgba(81, 45, 168, 0.93)); }
+  .course-2 .course-overlay { background: linear-gradient(135deg, rgba(81, 45, 168, 0.85), rgba(45, 27, 105, 0.94)); }
+  .course-3 .course-overlay { background: linear-gradient(135deg, rgba(103, 58, 183, 0.85), rgba(69, 39, 160, 0.93)); }
+  .course-4 .course-overlay { background: linear-gradient(135deg, rgba(69, 39, 160, 0.85), rgba(49, 27, 146, 0.94)); }
+  .course-5 .course-overlay { background: linear-gradient(135deg, rgba(49, 27, 146, 0.87), rgba(30, 16, 90, 0.95)); }
+
+  .course-header-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .course-icon { 
+    font-size: 36px; 
+    margin-bottom: 10px;
+    display: inline-block;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.3));
+  }
 
   .course-header h3 {
     font-size: 22px;
     font-weight: 700;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
   }
 
   .course-header p {
     font-size: 14px;
-    opacity: 0.92;
+    opacity: 0.95;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.3);
   }
 
   .course-body {
@@ -753,22 +775,33 @@
   }
 
   .teacher-avatar {
-    width: 110px; height: 110px;
+    width: 120px;
+    height: 120px;
     border-radius: 50%;
-    margin: 0 auto 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 46px;
-    font-weight: 700;
-    color: white;
+    margin: 0 auto 22px;
+    overflow: hidden;
     box-shadow: 0 10px 25px rgba(81, 45, 168, 0.3);
+    position: relative;
+    border: 4px solid var(--bg-card);
+    outline: 3px solid var(--purple-200);
+    transition: outline-color 0.4s ease, transform 0.4s ease;
   }
 
-  .teacher-card:nth-child(1) .teacher-avatar { background: linear-gradient(135deg, #512DA8, #7E57C2); }
-  .teacher-card:nth-child(2) .teacher-avatar { background: linear-gradient(135deg, #673AB7, #9575CD); }
-  .teacher-card:nth-child(3) .teacher-avatar { background: linear-gradient(135deg, #4527A0, #673AB7); }
-  .teacher-card:nth-child(4) .teacher-avatar { background: linear-gradient(135deg, #7E57C2, #B39DDB); }
+  [data-theme="dark"] .teacher-avatar {
+    outline-color: rgba(167, 139, 250, 0.4);
+  }
+
+  .teacher-card:hover .teacher-avatar {
+    transform: scale(1.05);
+    outline-color: var(--primary);
+  }
+
+  .teacher-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
 
   .teacher-card h3 { 
     font-size: 19px; 
@@ -837,14 +870,25 @@
   }
 
   .review-avatar {
-    width: 48px; height: 48px;
+    width: 52px;
+    height: 52px;
     border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-weight: 700;
-    font-size: 18px;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 2px solid var(--purple-200);
+    box-shadow: 0 4px 12px rgba(81, 45, 168, 0.2);
+    transition: border-color 0.4s ease;
+  }
+
+  [data-theme="dark"] .review-avatar {
+    border-color: rgba(167, 139, 250, 0.4);
+  }
+
+  .review-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 
   .review-author h4 { 
@@ -1268,11 +1312,16 @@
       <p>Выберите курс под свои цели и интересы — от первых шагов до профессиональной разработки</p>
     </div>
     <div class="courses-grid">
+      <!-- 1. Визуальное программирование -->
       <div class="course-card course-1 reveal">
         <div class="course-header">
-          <div class="course-icon">🧩</div>
-          <h3>Визуальное программирование</h3>
-          <p>Первый шаг в IT через блоки и логику</p>
+          <img class="course-img" src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=600&q=80&auto=format&fit=crop" alt="Визуальное программирование" loading="lazy">
+          <div class="course-overlay"></div>
+          <div class="course-header-content">
+            <div class="course-icon">🧩</div>
+            <h3>Визуальное программирование</h3>
+            <p>Первый шаг в IT через блоки и логику</p>
+          </div>
         </div>
         <div class="course-body">
           <p class="course-desc">Учимся программировать с помощью визуальных блоков Scratch. Создаём собственные анимации, квесты и мини-игры — без сложного синтаксиса.</p>
@@ -1284,11 +1333,16 @@
         </div>
       </div>
 
+      <!-- 2. Геймдизайн -->
       <div class="course-card course-2 reveal">
         <div class="course-header">
-          <div class="course-icon">🎮</div>
-          <h3>Геймдизайн</h3>
-          <p>Создание собственных игр</p>
+          <img class="course-img" src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&q=80&auto=format&fit=crop" alt="Геймдизайн" loading="lazy">
+          <div class="course-overlay"></div>
+          <div class="course-header-content">
+            <div class="course-icon">🎮</div>
+            <h3>Геймдизайн</h3>
+            <p>Создание собственных игр</p>
+          </div>
         </div>
         <div class="course-body">
           <p class="course-desc">Проектируем игровые миры, персонажей и механики. Изучаем Unity и C#, разрабатываем полноценные 2D и 3D игры для портфолио.</p>
@@ -1300,11 +1354,16 @@
         </div>
       </div>
 
+      <!-- 3. Веб-сайты -->
       <div class="course-card course-3 reveal">
         <div class="course-header">
-          <div class="course-icon">🌐</div>
-          <h3>Создание веб-сайтов</h3>
-          <p>HTML, CSS и JavaScript</p>
+          <img class="course-img" src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=600&q=80&auto=format&fit=crop" alt="Создание веб-сайтов" loading="lazy">
+          <div class="course-overlay"></div>
+          <div class="course-header-content">
+            <div class="course-icon">🌐</div>
+            <h3>Создание веб-сайтов</h3>
+            <p>HTML, CSS и JavaScript</p>
+          </div>
         </div>
         <div class="course-body">
           <p class="course-desc">От идеи до готового сайта в интернете. Осваиваем HTML, CSS, JavaScript и учимся создавать современные адаптивные сайты и веб-приложения.</p>
@@ -1316,11 +1375,16 @@
         </div>
       </div>
 
+      <!-- 4. Python Start -->
       <div class="course-card course-4 reveal">
         <div class="course-header">
-          <div class="course-icon">🐍</div>
-          <h3>Python Start</h3>
-          <p>Первый шаг в текстовое программирование</p>
+          <img class="course-img" src="https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=600&q=80&auto=format&fit=crop" alt="Python Start" loading="lazy">
+          <div class="course-overlay"></div>
+          <div class="course-header-content">
+            <div class="course-icon">🐍</div>
+            <h3>Python Start</h3>
+            <p>Первый шаг в текстовое программирование</p>
+          </div>
         </div>
         <div class="course-body">
           <p class="course-desc">Знакомимся с Python с нуля: переменные, циклы, условия, функции. Пишем консольные игры, чат-ботов и решаем интересные задачи.</p>
@@ -1332,11 +1396,16 @@
         </div>
       </div>
 
+      <!-- 5. Python Pro -->
       <div class="course-card course-5 reveal">
         <div class="course-header">
-          <div class="course-icon">🚀</div>
-          <h3>Python Pro</h3>
-          <p>Продвинутый уровень разработки</p>
+          <img class="course-img" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&q=80&auto=format&fit=crop" alt="Python Pro" loading="lazy">
+          <div class="course-overlay"></div>
+          <div class="course-header-content">
+            <div class="course-icon">🚀</div>
+            <h3>Python Pro</h3>
+            <p>Продвинутый уровень разработки</p>
+          </div>
         </div>
         <div class="course-body">
           <p class="course-desc">ООП, работа с API, базы данных, парсинг и телеграм-боты. Готовим уверенных junior-разработчиков с серьёзным портфолио.</p>
@@ -1361,25 +1430,33 @@
     </div>
     <div class="teachers-grid">
       <div class="teacher-card reveal">
-        <div class="teacher-avatar">АК</div>
+        <div class="teacher-avatar">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80&auto=format&fit=crop" alt="Алексей Кузнецов" loading="lazy">
+        </div>
         <h3>Алексей Кузнецов</h3>
         <div class="role">Python Pro</div>
         <p>Senior-разработчик с 8-летним опытом в backend-разработке и автоматизации</p>
       </div>
       <div class="teacher-card reveal">
-        <div class="teacher-avatar">МС</div>
+        <div class="teacher-avatar">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&q=80&auto=format&fit=crop" alt="Мария Соколова" loading="lazy">
+        </div>
         <h3>Мария Соколова</h3>
         <div class="role">Веб-разработка</div>
         <p>Frontend-разработчик в продуктовой компании, эксперт по JavaScript и React</p>
       </div>
       <div class="teacher-card reveal">
-        <div class="teacher-avatar">ДВ</div>
+        <div class="teacher-avatar">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&q=80&auto=format&fit=crop" alt="Дмитрий Волков" loading="lazy">
+        </div>
         <h3>Дмитрий Волков</h3>
         <div class="role">Геймдизайн</div>
         <p>Геймдизайнер и Unity-разработчик, автор нескольких инди-игр</p>
       </div>
       <div class="teacher-card reveal">
-        <div class="teacher-avatar">ЕЛ</div>
+        <div class="teacher-avatar">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&q=80&auto=format&fit=crop" alt="Екатерина Лебедева" loading="lazy">
+        </div>
         <h3>Екатерина Лебедева</h3>
         <div class="role">Визуальное программирование</div>
         <p>Педагог и наставник Scratch, умеет увлечь программированием самых младших</p>
@@ -1401,7 +1478,9 @@
         <div class="stars">★★★★★</div>
         <p>Сын с первого занятия влюбился в программирование. Начал с визуального программирования, сейчас уже делает игры на Unity. Спасибо Алгоритмике!</p>
         <div class="review-author">
-          <div class="review-avatar" style="background:linear-gradient(135deg,#673AB7,#9575CD)">НП</div>
+          <div class="review-avatar">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&q=80&auto=format&fit=crop" alt="Наталья Петрова" loading="lazy">
+          </div>
           <div>
             <h4>Наталья Петрова</h4>
             <span>Мама ученика</span>
@@ -1412,7 +1491,9 @@
         <div class="stars">★★★★★</div>
         <p>Прошёл курс Python Pro, и через месяц нашёл работу junior-разработчиком. Программа реально даёт нужные навыки и сильное портфолио.</p>
         <div class="review-author">
-          <div class="review-avatar" style="background:linear-gradient(135deg,#512DA8,#7E57C2)">ИС</div>
+          <div class="review-avatar">
+            <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=200&q=80&auto=format&fit=crop" alt="Иван Сергеев" loading="lazy">
+          </div>
           <div>
             <h4>Иван Сергеев</h4>
             <span>Выпускник курса</span>
@@ -1423,7 +1504,9 @@
         <div class="stars">★★★★★</div>
         <p>Дочка обожает занятия! Начала с визуального программирования, теперь сама делает сайты. Преподаватели очень внимательные и всегда на связи.</p>
         <div class="review-author">
-          <div class="review-avatar" style="background:linear-gradient(135deg,#7E57C2,#B39DDB)">ОМ</div>
+          <div class="review-avatar">
+            <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200&q=80&auto=format&fit=crop" alt="Ольга Морозова" loading="lazy">
+          </div>
           <div>
             <h4>Ольга Морозова</h4>
             <span>Мама ученицы</span>
