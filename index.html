@@ -963,6 +963,117 @@
     padding: 10px 0;
     border-bottom: 1px solid var(--border-color);
   }
+
+  /* ===== ДОРАБОТКИ АДАПТИВНОСТИ И ДОСТУПНОСТИ ===== */
+  :root { color-scheme: light; }
+  [data-theme="dark"] { color-scheme: dark; }
+  button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+  button:focus-visible, a:focus-visible, input:focus-visible,
+  select:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--purple-400);
+    outline-offset: 3px;
+  }
+  .burger {
+    border: 0; background: transparent; padding: 8px;
+    line-height: 1; min-width: 44px; min-height: 44px;
+    align-items: center; justify-content: center;
+    font-family: inherit;
+  }
+  .color-panel {
+    max-width: min(360px, calc(100vw - 24px));
+    overscroll-behavior: contain;
+    transform-origin: top right;
+    animation: panelIn .18s ease-out;
+  }
+  @keyframes panelIn {
+    from { opacity: 0; transform: translateY(-6px) scale(.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .color-dot { min-width: 28px; min-height: 28px; }
+  .color-dot:focus-visible { outline-offset: 4px; z-index: 3; }
+  .custom-color-row { cursor: pointer; }
+  .custom-color-row input[type="color"] { flex: 0 0 46px; }
+  .mobile-menu {
+    max-height: calc(100dvh - 82px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-top: 1px solid var(--border-color);
+  }
+  .mobile-menu a { border-radius: 10px; padding: 12px 14px; }
+  .mobile-menu a:hover { background: var(--tag-bg); color: var(--primary); }
+  .feature-card, .course-card, .teacher-card, .review-card,
+  .contact-form, .cta {
+    min-width: 0;
+  }
+  img { max-width: 100%; }
+  .code-line { overflow-wrap: anywhere; }
+  .hero-visual { min-width: 0; }
+  .floating-badge { max-width: calc(100% - 12px); }
+  .btn { text-align: center; }
+  body, header, .feature-card, .course-card, .teacher-card,
+  .review-card, .contact-form, .mobile-menu, .color-panel {
+    transition-property: background-color, color, border-color, box-shadow, transform;
+    transition-duration: .28s;
+    transition-timing-function: ease;
+  }
+  @media (max-width: 900px) {
+    header { padding: 12px 0; }
+    .container { padding-left: 20px; padding-right: 20px; }
+    .nav-right { gap: 8px; }
+    .hero { padding-top: 132px; }
+    .hero-grid { gap: 34px; }
+    .floating-badge.b1 { left: 0; }
+    .floating-badge.b2 { right: 0; }
+  }
+  @media (max-width: 640px) {
+    .container { padding-left: 16px; padding-right: 16px; }
+    header { padding: 10px 0; }
+    .logo { font-size: 21px; gap: 8px; }
+    .logo-icon { width: 38px; height: 38px; border-radius: 11px; }
+    .nav-right { gap: 6px; }
+    .theme-toggle, .color-toggle { width: 42px; height: 42px; }
+    .hero { padding: 116px 0 64px; }
+    .hero-grid { gap: 28px; }
+    .hero h1 { font-size: clamp(30px, 8vw, 38px); line-height: 1.12; }
+    .hero-buttons { gap: 10px; }
+    .hero-buttons .btn { flex: 1 1 145px; padding: 12px 16px; }
+    .hero-stats { gap: 18px; justify-content: space-between; }
+    .stat { min-width: 90px; }
+    .stat h3 { font-size: 24px; }
+    .code-card { padding: 20px; transform: none; animation: none; }
+    .code-line { font-size: clamp(11px, 3vw, 13px); }
+    .floating-badge { padding: 10px 12px; font-size: 12px; }
+    .floating-badge.b1 { top: -12px; left: -4px; }
+    .floating-badge.b2 { bottom: -16px; right: -4px; }
+    section { padding: 64px 0; }
+    .section-title { margin-bottom: 38px; }
+    .section-title h2 { font-size: clamp(27px, 7vw, 32px); }
+    .section-title p { font-size: 16px; }
+    .features, .courses-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .footer-grid { gap: 28px; }
+    .color-panel { right: -54px; top: 52px; }
+    .mobile-menu { top: 66px; padding: 16px; }
+  }
+  @media (max-width: 380px) {
+    .logo { font-size: 18px; }
+    .logo-icon { width: 34px; height: 34px; }
+    .nav-right { gap: 4px; }
+    .theme-toggle, .color-toggle { width: 38px; height: 38px; }
+    .hero h1 { font-size: 29px; }
+    .hero-stats { gap: 12px; }
+    .stat h3 { font-size: 21px; }
+    .color-panel { right: -48px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      scroll-behavior: auto !important;
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+    }
+    .reveal { opacity: 1; transform: none; }
+  }
+
 </style>
 </head>
 <body>
@@ -983,7 +1094,7 @@
       </ul>
       <div class="nav-right">
         <div class="color-picker">
-          <button class="color-toggle" onclick="toggleColorPicker(event)" aria-label="Выбрать цвет" title="Цветовая палитра">🎨</button>
+          <button class="color-toggle" type="button" onclick="toggleColorPicker(event)" aria-label="Выбрать цвет" aria-controls="colorPanel" aria-expanded="false" title="Цветовая палитра">🎨</button>
           <div class="color-panel" id="colorPanel">
             <div class="color-panel-title">
               <span>Палитра</span>
@@ -998,12 +1109,12 @@
             <button class="random-btn" onclick="randomAccent(event)">🎲 Случайный оттенок</button>
           </div>
         </div>
-        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Переключить тему" title="Переключить тему">
+        <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Переключить тему" title="Переключить тему">
           <span class="icon icon-moon">🌙</span>
           <span class="icon icon-sun">☀️</span>
         </button>
         <a href="#contact" class="btn btn-primary">Записаться</a>
-        <div class="burger" onclick="toggleMenu()">☰</div>
+        <button class="burger" type="button" onclick="toggleMenu()" aria-label="Открыть меню" aria-controls="mobileMenu" aria-expanded="false">☰</button>
       </div>
     </nav>
   </div>
@@ -1490,15 +1601,6 @@
   /* ===== КАСТОМНЫЕ ЦВЕТА ===== */
   function setAccent(accent) {
     const presetColor = PALETTE.find(p => p.id === accent);
-    if (presetColor && applySelectedTextColor(`hsl(${presetColor.h}, ${presetColor.s}%, ${presetColor.l}%)`)) {
-      document.querySelectorAll('.color-dot').forEach(d => {
-        const active = d.dataset.accent === accent;
-        d.classList.toggle('active', active);
-        d.setAttribute('aria-pressed', String(active));
-      });
-      document.getElementById('colorName').textContent = 'Цвет текста: ' + presetColor.name;
-      return;
-    }
     document.documentElement.setAttribute('data-accent', accent);
     document.documentElement.style.removeProperty('--accent-h');
     document.documentElement.style.removeProperty('--accent-s');
@@ -1537,10 +1639,6 @@
   function setCustomAccent(hex) {
     if (!/^#[0-9a-f]{6}$/i.test(hex)) return;
     const hsl = hexToHsl(hex);
-    if (applySelectedTextColor(hex)) {
-      document.getElementById('colorName').textContent = 'Цвет текста: свой';
-      return;
-    }
     document.documentElement.setAttribute('data-accent', 'custom');
     document.documentElement.style.setProperty('--accent-h', hsl.h);
     document.documentElement.style.setProperty('--accent-s', hsl.s + '%');
@@ -1563,10 +1661,16 @@
 
   function toggleColorPicker(e) {
     if (e) e.stopPropagation();
-    document.getElementById('colorPanel').classList.toggle('active');
+    const panel = document.getElementById('colorPanel');
+    const button = document.querySelector('.color-toggle');
+    const isOpen = panel.classList.toggle('active');
+    button.setAttribute('aria-expanded', String(isOpen));
   }
   function closeColorPanel() {
-    document.getElementById('colorPanel').classList.remove('active');
+    const panel = document.getElementById('colorPanel');
+    const button = document.querySelector('.color-toggle');
+    if (panel) panel.classList.remove('active');
+    if (button) button.setAttribute('aria-expanded', 'false');
   }
   function randomAccent(e) {
     if (e) e.stopPropagation();
@@ -1590,9 +1694,24 @@
   }
 
   /* ===== МОБИЛЬНОЕ МЕНЮ ===== */
-  function toggleMenu() {
-    document.getElementById('mobileMenu').classList.toggle('active');
+  function toggleMenu(forceClose) {
+    const menu = document.getElementById('mobileMenu');
+    const button = document.querySelector('.burger');
+    const isOpen = forceClose === true ? false : !menu.classList.contains('active');
+    menu.classList.toggle('active', isOpen);
+    button.setAttribute('aria-expanded', String(isOpen));
+    button.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
   }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      closeColorPanel();
+      toggleMenu(true);
+    }
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 900) toggleMenu(true);
+  });
 
   /* ===== ХЕДЕР ПРИ СКРОЛЛЕ ===== */
   window.addEventListener('scroll', () => {
