@@ -7,9 +7,7 @@
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   
-  /* ===== СВЕТЛАЯ ТЕМА (по умолчанию) ===== */
   :root {
-    /* ФИРМЕННЫЕ ФИОЛЕТОВЫЕ ЦВЕТА */
     --purple-900: #2D1B69;
     --purple-800: #3E2878;
     --purple-700: #512DA8;
@@ -23,7 +21,6 @@
     --lavender: #C4B5FD;
     --violet-accent: #A78BFA;
 
-    /* СЕМАНТИЧЕСКИЕ ПЕРЕМЕННЫЕ */
     --primary: var(--purple-700);
     --primary-hover: var(--purple-600);
     --dark: #1E1B2E;
@@ -55,7 +52,6 @@
     --tag-bg: rgba(81, 45, 168, 0.1);
   }
 
-  /* ===== ТЁМНАЯ ТЕМА ===== */
   [data-theme="dark"] {
     --primary: var(--violet-accent);
     --primary-hover: var(--lavender);
@@ -220,7 +216,6 @@
 
   .burger { display: none; cursor: pointer; font-size: 26px; color: var(--primary); }
 
-  /* ===== КНОПКА ПЕРЕКЛЮЧЕНИЯ ТЕМЫ ===== */
   .theme-toggle {
     width: 46px;
     height: 46px;
@@ -556,19 +551,110 @@
     gap: 28px;
   }
 
+  /* ===== КАРТОЧКИ КУРСОВ С ФОНОМ ===== */
   .course-card {
-    background: var(--bg-card);
     border-radius: 22px;
     overflow: hidden;
     box-shadow: var(--shadow-md);
     transition: all 0.4s;
     display: flex;
     flex-direction: column;
+    position: relative;
+    border: 1px solid transparent;
+    background: var(--bg-card);
   }
 
   .course-card:hover {
     transform: translateY(-10px);
     box-shadow: var(--shadow-lg);
+    border-color: var(--primary);
+  }
+
+  /* Декоративный узор на карточке */
+  .course-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: 
+      radial-gradient(circle at 20% 20%, var(--c-accent, rgba(126, 87, 194, 0.12)) 0%, transparent 45%),
+      radial-gradient(circle at 90% 80%, var(--c-accent, rgba(126, 87, 194, 0.12)) 0%, transparent 40%);
+    opacity: 1;
+    pointer-events: none;
+    z-index: 0;
+    transition: opacity 0.4s;
+  }
+
+  .course-card:hover::before {
+    opacity: 1.4;
+  }
+
+  /* Сетка-паттерн внутри карточки */
+  .course-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(var(--c-line, rgba(126, 87, 194, 0.05)) 1px, transparent 1px),
+      linear-gradient(90deg, var(--c-line, rgba(126, 87, 194, 0.05)) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(circle at 70% 30%, black 10%, transparent 75%);
+    -webkit-mask-image: radial-gradient(circle at 70% 30%, black 10%, transparent 75%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Индивидуальные фоны курсов */
+  .course-1 {
+    --c-accent: rgba(126, 87, 194, 0.18);
+    --c-line: rgba(126, 87, 194, 0.07);
+    background: linear-gradient(160deg, #F5F0FF 0%, #EDE7F6 100%);
+  }
+  .course-2 {
+    --c-accent: rgba(81, 45, 168, 0.16);
+    --c-line: rgba(81, 45, 168, 0.07);
+    background: linear-gradient(160deg, #EFE9FA 0%, #E3D8F3 100%);
+  }
+  .course-3 {
+    --c-accent: rgba(103, 58, 183, 0.16);
+    --c-line: rgba(103, 58, 183, 0.07);
+    background: linear-gradient(160deg, #F1ECFB 0%, #E8DDF6 100%);
+  }
+  .course-4 {
+    --c-accent: rgba(69, 39, 160, 0.18);
+    --c-line: rgba(69, 39, 160, 0.07);
+    background: linear-gradient(160deg, #ECE4FA 0%, #E0D2F2 100%);
+  }
+  .course-5 {
+    --c-accent: rgba(49, 27, 146, 0.18);
+    --c-line: rgba(49, 27, 146, 0.07);
+    background: linear-gradient(160deg, #E8DFF9 0%, #DCCBF0 100%);
+  }
+
+  /* Тёмная тема — фоны карточек */
+  [data-theme="dark"] .course-1 {
+    --c-accent: rgba(126, 87, 194, 0.22);
+    --c-line: rgba(167, 139, 250, 0.06);
+    background: linear-gradient(160deg, #251C42 0%, #2A1F4C 100%);
+  }
+  [data-theme="dark"] .course-2 {
+    --c-accent: rgba(81, 45, 168, 0.28);
+    --c-line: rgba(167, 139, 250, 0.06);
+    background: linear-gradient(160deg, #231B3E 0%, #2A1E4A 100%);
+  }
+  [data-theme="dark"] .course-3 {
+    --c-accent: rgba(103, 58, 183, 0.25);
+    --c-line: rgba(167, 139, 250, 0.06);
+    background: linear-gradient(160deg, #241C40 0%, #2B204C 100%);
+  }
+  [data-theme="dark"] .course-4 {
+    --c-accent: rgba(69, 39, 160, 0.3);
+    --c-line: rgba(167, 139, 250, 0.06);
+    background: linear-gradient(160deg, #211940 0%, #291D48 100%);
+  }
+  [data-theme="dark"] .course-5 {
+    --c-accent: rgba(49, 27, 146, 0.35);
+    --c-line: rgba(167, 139, 250, 0.06);
+    background: linear-gradient(160deg, #1F163C 0%, #271B46 100%);
   }
 
   .course-header {
@@ -576,6 +662,7 @@
     color: white;
     position: relative;
     overflow: hidden;
+    z-index: 1;
   }
 
   .course-header::after {
@@ -611,6 +698,8 @@
     flex: 1;
     display: flex;
     flex-direction: column;
+    position: relative;
+    z-index: 1;
   }
 
   .course-desc {
@@ -1469,7 +1558,6 @@
 </footer>
 
 <script>
-  /* ===== ПЕРЕКЛЮЧЕНИЕ ТЕМЫ ===== */
   function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('algoritmika-theme', theme);
@@ -1481,7 +1569,6 @@
     applyTheme(next);
   }
 
-  // Применяем сохранённую тему при загрузке (или системную)
   (function initTheme() {
     const saved = localStorage.getItem('algoritmika-theme');
     if (saved) {
@@ -1491,12 +1578,10 @@
     }
   })();
 
-  /* ===== МОБИЛЬНОЕ МЕНЮ ===== */
   function toggleMenu() {
     document.getElementById('mobileMenu').classList.toggle('active');
   }
 
-  /* ===== ХЕДЕР ПРИ СКРОЛЛЕ ===== */
   window.addEventListener('scroll', () => {
     const header = document.getElementById('header');
     if (window.scrollY > 20) {
@@ -1506,7 +1591,6 @@
     }
   });
 
-  /* ===== АНИМАЦИЯ ПОЯВЛЕНИЯ ===== */
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -1517,7 +1601,6 @@
 
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-  /* ===== ОТПРАВКА ФОРМЫ ===== */
   function submitForm(e) {
     e.preventDefault();
     const btn = e.target.querySelector('button');
