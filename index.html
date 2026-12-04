@@ -1429,8 +1429,76 @@
     else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) applyTheme('dark');
   })();
 
+  /* ===== ЦВЕТ ВЫДЕЛЕННОГО ТЕКСТА ИЛИ ОБЩАЯ ТЕМА ===== */
+  let savedTextRange = null;
+
+  // Запоминаем выделение до того, как кнопка палитры заберёт фокус.
+  document.addEventListener('pointerdown', (event) => {
+    if (event.target.closest('#colorPanel')) {
+      const selection = window.getSelection();
+      if (selection && selection.rangeCount && !selection.isCollapsed) {
+        savedTextRange = selection.getRangeAt(0).cloneRange();
+      }
+    }
+  }, true);
+
+  function applySelectedTextColor(color) {
+    const selection = window.getSelection();
+    let range = null;
+
+    if (savedTextRange && savedTextRange.toString().length) {
+      range = savedTextRange;
+    } else if (selection && selection.rangeCount && !selection.isCollapsed) {
+      range = selection.getRangeAt(0).cloneRange();
+    }
+
+    if (!range || !range.toString().length) {
+      savedTextRange = null;
+      return false;
+    }
+
+    // Не применяем цвет к тексту интерфейса самой палитры.
+    const common = range.commonAncestorContainer;
+    const commonElement = common.nodeType === 1 ? common : common.parentElement;
+    if (commonElement && commonElement.closest('#colorPanel')) {
+      savedTextRange = null;
+      return false;
+    }
+
+    const wrapper = document.createElement('span');
+    wrapper.style.color = color;
+    wrapper.className = 'user-colored-text';
+    try {
+      const contents = range.extractContents();
+      wrapper.appendChild(contents);
+      range.insertNode(wrapper);
+      const newRange = document.createRange();
+      newRange.selectNodeContents(wrapper);
+      if (selection) {
+        selection.removeAllRanges();
+        selection.addRange(newRange);
+      }
+      savedTextRange = null;
+      return true;
+    } catch (error) {
+      // Если браузер не может обернуть сложное выделение, применяем общий цвет темы.
+      savedTextRange = null;
+      return false;
+    }
+  }
+
   /* ===== КАСТОМНЫЕ ЦВЕТА ===== */
   function setAccent(accent) {
+    const presetColor = PALETTE.find(p => p.id === accent);
+    if (presetColor && applySelectedTextColor(`hsl(${presetColor.h}, ${presetColor.s}%, ${presetColor.l}%)`)) {
+      document.querySelectorAll('.color-dot').forEach(d => {
+        const active = d.dataset.accent === accent;
+        d.classList.toggle('active', active);
+        d.setAttribute('aria-pressed', String(active));
+      });
+      document.getElementById('colorName').textContent = 'Цвет текста: ' + presetColor.name;
+      return;
+    }
     document.documentElement.setAttribute('data-accent', accent);
     document.documentElement.style.removeProperty('--accent-h');
     document.documentElement.style.removeProperty('--accent-s');
@@ -1469,6 +1537,10 @@
   function setCustomAccent(hex) {
     if (!/^#[0-9a-f]{6}$/i.test(hex)) return;
     const hsl = hexToHsl(hex);
+    if (applySelectedTextColor(hex)) {
+      document.getElementById('colorName').textContent = 'Цвет текста: свой';
+      return;
+    }
     document.documentElement.setAttribute('data-accent', 'custom');
     document.documentElement.style.setProperty('--accent-h', hsl.h);
     document.documentElement.style.setProperty('--accent-s', hsl.s + '%');
