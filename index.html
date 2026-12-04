@@ -364,10 +364,17 @@
     font-weight: 800; margin-bottom: 24px;
     color: var(--text-heading);
   }
-  .hero h1 span {
-    color: #F28C28;
+  .hero h1 .hero-orange {
+    color: #F28C28 !important;
     background: none;
-    -webkit-text-fill-color: #F28C28;
+    -webkit-text-fill-color: #F28C28 !important;
+    -webkit-background-clip: initial;
+    background-clip: initial;
+  }
+  .hero h1 .hero-purple {
+    color: #7B2CBF !important;
+    background: none;
+    -webkit-text-fill-color: #7B2CBF !important;
     -webkit-background-clip: initial;
     background-clip: initial;
   }
@@ -1134,7 +1141,7 @@
   <div class="container">
     <div class="hero-grid">
       <div>
-        <h1>Стань <span>программистом</span> будущего вместе с Алгоритмикой</h1>
+        <h1>Стань <span class="hero-orange">программистом</span> будущего вместе с <span class="hero-purple">Алгоритмикой</span></h1>
         <p>Учим детей и подростков программированию, созданию игр и сайтов через практику, проекты и опытных наставников.</p>
         <div class="hero-buttons">
           <a href="#courses" class="btn btn-primary">Выбрать курс</a>
